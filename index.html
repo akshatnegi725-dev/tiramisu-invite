@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiramisu Time!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6e3; /* Creamy mascarpone background */
+            color: #3b2818; /* Espresso brown text */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(59, 40, 24, 0.1);
+            text-align: center;
+            max-width: 400px;
+            border-top: 8px solid #8b5a2b; /* Cocoa powder accent */
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px; /* Keeps the container height stable when 'No' runs away */
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        .yes-btn {
+            background-color: #8b5a2b;
+            color: white;
+            box-shadow: 0 4px 6px rgba(139, 90, 43, 0.3);
+        }
+        .yes-btn:hover {
+            transform: scale(1.05);
+            background-color: #6b4423;
+        }
+        .no-btn {
+            background-color: #e0d8c8;
+            color: #3b2818;
+            position: relative;
+        }
+        #success-message {
+            display: none;
+            font-size: 20px;
+            font-weight: bold;
+            color: #8b5a2b;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="invite-card">
+    <h1 id="title-text">Tiramisu Time ☕️🍰</h1>
+    <div id="content-text">
+        <p>Finding the absolute best authentic tiramisu in Milan is a two-person job. I have an open spot for a co-taste-tester.</p>
+        <p><strong>Are you in?</strong></p>
+    </div>
+    
+    <div class="btn-container" id="buttons">
+        <button class="yes-btn" onclick="acceptInvite()">YES</button>
+        <button class="no-btn" id="no-btn">NO</button>
+    </div>
+    
+    <div id="success-message">
+        Awesome! Let me know what time works for you! 🎉
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no-btn');
+    const card = document.getElementById('invite-card');
+    
+    // Make the "No" button run away when hovered over
+    noBtn.addEventListener('mouseover', () => {
+        // Calculate random positions within the window
+        const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+        
+        const randomX = Math.max(50, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(50, Math.floor(Math.random() * maxY));
+        
+        // Remove it from the flow of the card and place it randomly on the screen
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+    });
+
+    // Handle the "Yes" click
+    function acceptInvite() {
+        document.getElementById('buttons').style.display = 'none';
+        document.getElementById('content-text').style.display = 'none';
+        document.getElementById('title-text').innerText = "Perfect. It's a date! 🥂";
+        document.getElementById('success-message').style.display = 'block';
+        
+        // Hide the "No" button completely if they managed to click yes while it was running
+        noBtn.style.display = 'none'; 
+    }
+</script>
+
+</body>
+</html>
